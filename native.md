@@ -30,4 +30,4 @@ try {
 }
 ```
 
-If your code throws an error or uses `break` from the iteration loop, it will interrupt the query stream, which then needs to be released manually, by calling `q.release()`, is why we have it there.
+If your code throws an error or uses `break` from the iteration loop, it will interrupt the query stream, which then needs to be released manually, by calling `q.release()`, which is why we have it there.
