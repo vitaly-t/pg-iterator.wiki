@@ -3,6 +3,8 @@ import {Pool} from 'pg';
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 import {from, finalize, Observable} from 'rxjs';
 
+const pool = new Pool({/* connection details */});
+
 // RxJs helper for properly closing interrupted streams:
 function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Observable<T> {
     return from(qi.query(text, params)).pipe(finalize(() => {
@@ -14,8 +16,6 @@ interface IUser {
     id: number;
     name: string;
 }
-
-const pool = new Pool({/* connection details */});
 
 const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 
