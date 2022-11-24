@@ -19,13 +19,11 @@ try {
     for await (const row of data) {
         // "row" is strongly-typed here, as IUser
         // "qi.fields" contains all fields details
-
         console.log(row);
     }
 } catch(err) {
      // all connection+query errors arrive here;
      console.error(err);
-
      qi.release(); // release connection of an interrupted stream
 }
 ```
