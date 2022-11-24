@@ -56,6 +56,8 @@ const pool = new Pool({/* connection details */});
 })();
 ```
 
+When using it with [Client], you should have `{allowExitOnIdle: true}` in your connection parameters.
+
 [RxJs]:https://github.com/ReactiveX/rxjs
 [Client]:https://node-postgres.com/apis/client
 
