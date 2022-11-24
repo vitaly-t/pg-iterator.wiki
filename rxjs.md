@@ -5,7 +5,7 @@ import {from, finalize, Observable} from 'rxjs';
 
 const pool = new Pool({/* connection details */});
 
-// RxJs helper for properly closing interrupted streams:
+// RxJs helper for closing interrupted streams:
 function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Observable<T> {
     return from(qi.query(text, params)).pipe(finalize(() => {
         qi.release();
