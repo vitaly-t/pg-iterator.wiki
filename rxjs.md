@@ -1,4 +1,4 @@
-Complete example of asynchronous query processing, using [RxJs]:
+Complete example of asynchronous, strongly-typed query processing, using [RxJs]:
 
 ```ts
 import {Pool} from 'pg'; // or from "pg-pool"
