@@ -12,7 +12,7 @@ import {from, finalize, Observable} from 'rxjs';
 const pgp = pgPromise({/* initialization options */});
 const db = pgp({/* connection details */});
 
-// RxJs helper for running queries safely:
+// RxJs helper for completing queries safely:
 function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Observable<T> {
     return from(qi.query(text, params)).pipe(finalize(() => qi.release()));
 }
