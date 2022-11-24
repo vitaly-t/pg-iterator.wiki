@@ -34,7 +34,7 @@ If your code throws an error or uses `break` from the iteration loop, it will in
 
 You can always further wrap it, for cleaner reusability, similar to the [RxJs example](https://github.com/vitaly-t/pg-iterator/wiki/rxjs).
 
-Note that if the client invokes `stream.destroy()`, it will force-close the stream and release the connection at the same time. And it can be used inside iteration loop instead of `break`:
+Note that if the client invokes `stream.destroy()`, it will force-close the stream and release the connection at the same time. And it can be used inside an iteration loop like a safe version of `break`:
 
 ```ts
 // below will result in just one row shown:
