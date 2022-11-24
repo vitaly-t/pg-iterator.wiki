@@ -37,7 +37,7 @@ You can always further wrap it, for cleaner reusability, similar to the [RxJs ex
 Note that if the client invokes `stream.destroy()`, it will force-close the stream and release the connection at the same time. And it can be used inside an iteration loop like a safe version of `break`:
 
 ```ts
-// below will result in just one row shown:
+// below will produce just one row:
 for await (const row of i) {
     console.log(row);
     q.stream.destroy(); // closes the stream, releases the connection and ends iteration
