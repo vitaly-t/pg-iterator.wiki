@@ -1,7 +1,7 @@
-Complete example of asynchronous, strongly-typed query processing, using JavaScript native syntax:
+Complete example of asynchronous, strongly-typed query processing, in native JavaScript:
 
 ```ts
-import {Pool} from 'pg'; // or from "pg-pool"
+import {Pool} from 'pg'; // or from 'pg-pool'
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 
 const pool = new Pool({/* connection details */});
