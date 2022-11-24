@@ -33,6 +33,8 @@ fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     });
 ```
 
+This will work perfectly well with the rest of your app code that uses [pg-promise].
+
 [RxJs]:https://github.com/ReactiveX/rxjs
 [pg-promise]:https://github.com/vitaly-t/pg-promise
 [Database.stream]:http://vitaly-t.github.io/pg-promise/Database.html#stream
