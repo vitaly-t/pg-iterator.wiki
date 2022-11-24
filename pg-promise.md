@@ -5,7 +5,7 @@ which is great when you just want to pipe the result into another stream. But wh
 to process data in your app, the following solution is better.
 
 ```ts
-import pgPromise from 'pg-promise';
+import * as pgPromise from 'pg-promise';
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 import {from, finalize, Observable} from 'rxjs';
 
@@ -22,7 +22,7 @@ interface IUser {
     name: string;
 }
 
-const q = new QueryIterablePool<IUser>(db.$pool); // strongly-typed pool container
+const q = new QueryIterablePool<IUser>(db.$pool as any); // strongly-typed pool container
 
 fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
