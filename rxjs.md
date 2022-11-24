@@ -50,8 +50,8 @@ const q = new QueryIterableClient<IUser>(client); // strongly-typed client conta
 const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
 
 from(s).subscribe(row => {
-        console.log(row);
-    });
+    console.log(row);
+});
 ```
 
 [RxJs]:https://github.com/ReactiveX/rxjs
