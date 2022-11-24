@@ -25,6 +25,6 @@ try {
 } catch(err) {
      // all connection+query errors arrive here;
      console.error(err);
-     qi.release(); // release connection of an interrupted stream
+     q.release(); // release connection of an interrupted stream
 }
 ```
