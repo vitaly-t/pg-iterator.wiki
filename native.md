@@ -1,4 +1,4 @@
-Complete example of asynchronous query processing, using JavaScript native syntax:
+Complete example of asynchronous, strongly-typed query processing, using JavaScript native syntax:
 
 ```ts
 import {Pool} from 'pg'; // or from "pg-pool"
