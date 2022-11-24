@@ -13,14 +13,12 @@ interface IUser {
 
 const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 
-(async function() {
-    const data = qi.query('SELECT * FROM users WHERE id < $1', [100]);
+const data = qi.query('SELECT * FROM users WHERE id < $1', [100]);
 
-    for await (const row of data) {
-        // "row: is strongly-typed here, as IUser
-        // "qi.fields" contains all fields details
+for await (const row of data) {
+    // "row: is strongly-typed here, as IUser
+    // "qi.fields" contains all fields details
 
-        console.log(row);
-    }
-})();
+    console.log(row);
+}
 ```
