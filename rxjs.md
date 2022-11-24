@@ -30,7 +30,7 @@ fromQuery(qi, 'SELECT * FROM users WHERE id < $1', [100])
     });
 ```
 
-Note that above we created a helper for [RxJs], because a query stream can be interrupted with any limiting operator, like `take`, etc.
+Note that above we created a helper for [RxJs], because a query stream can be interrupted with any row-limiting operator, like `take`, etc. otherwise, you could just use `from(qi.query(text, params))` directly, and it will work the same.
 
 [RxJs]:https://github.com/ReactiveX/rxjs
 
