@@ -1,4 +1,4 @@
-Complete example of asynchronous data reading from Postgres, using [RxJs]:
+Complete example of asynchronous data processing, using [RxJs]:
 
 ```ts
 import {Pool} from 'pg'; // or from "pg-pool"
