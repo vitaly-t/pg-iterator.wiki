@@ -13,7 +13,7 @@ interface IUser {
 
 const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 
-const data = qi.query('SELECT * FROM users WHERE id < $1', [100]);
+const data = qi.query('SELECT * FROM users WHERE id < $1', [100]); //=> AsyncIterable<IUser>
 
 try {
     for await (const row of data) {
