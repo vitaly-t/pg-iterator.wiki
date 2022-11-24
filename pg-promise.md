@@ -2,7 +2,7 @@ Complete example of asynchronous, strongly-typed query processing with [pg-promi
 
 To stream query results, [pg-promise] has a dedicated method [Database.stream],
 which is great when you just want to pipe the result into another stream. But when you want
-to process data in your app, the following solution is better.
+to process large data in your app, the following solution is better.
 
 ```ts
 import * as pgPromise from 'pg-promise';
