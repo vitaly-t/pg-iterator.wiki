@@ -16,7 +16,7 @@ const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 const data = qi.query('SELECT * FROM users WHERE id < $1', [100]);
 
 for await (const row of data) {
-    // "row: is strongly-typed here, as IUser
+    // "row" is strongly-typed here, as IUser
     // "qi.fields" contains all fields details
 
     console.log(row);
