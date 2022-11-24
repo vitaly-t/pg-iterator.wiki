@@ -22,7 +22,7 @@ interface IUser {
     name: string;
 }
 
-const q = new QueryIterablePool<IUser>(db.$pool as any); // strongly-typed pool container
+const q = new QueryIterablePool<IUser>(db.$pool); // strongly-typed pool container
 
 fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
