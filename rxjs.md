@@ -1,7 +1,7 @@
 Complete example of asynchronous, strongly-typed query processing with [RxJs]:
 
 ```ts
-import {Pool} from 'pg'; // or from "pg-pool"
+import {Pool} from 'pg'; // or from 'pg-pool'
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 import {from, finalize, Observable} from 'rxjs';
 
@@ -9,9 +9,7 @@ const pool = new Pool({/* connection details */});
 
 // RxJs helper for running queries safely:
 function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Observable<T> {
-    return from(qi.query(text, params)).pipe(finalize(() => {
-        qi.release(); // release in case stream was interrupted
-    }));
+    return from(qi.query(text, params)).pipe(finalize(() => qi.release()));
 }
 
 interface IUser {
