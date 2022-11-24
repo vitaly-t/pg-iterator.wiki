@@ -17,16 +17,13 @@ function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Obser
     return from(qi.query(text, params)).pipe(finalize(() => qi.release()));
 }
 
-interface IUser {
-    id: number;
-    name: string;
-}
+type User = { id: number, name: string };
 
-const q = new QueryIterablePool<IUser>(db.$pool); // strongly-typed pool container
+const q = new QueryIterablePool<User>(db.$pool); // strongly-typed pool container
 
 fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
-        // "row" is strongly-typed here, as IUser
+        // "row" is strongly-typed here
         // "q.fields" contains all fields details from the query
         // "q.stream" is the current stream (you can PAUSE/RESUME it)
         console.log(row);
