@@ -19,18 +19,18 @@ interface IUser {
     name: string;
 }
 
-const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
+const q = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 
-fromQuery(qi, 'SELECT * FROM users WHERE id < $1', [100])
+fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
         // "row" is strongly-typed here, as IUser
-        // "qi.fields" contains all fields details from the query
-        // "qi.stream" is the current stream (you can PAUSE/RESUME it)
+        // "q.fields" contains all fields details from the query
+        // "q.stream" is the current stream (you can PAUSE/RESUME it)
         console.log(row);
     });
 ```
 
-Note that above we created a helper for [RxJs], because a query stream can be interrupted with any row-limiting operator, like `take`, etc. otherwise, you could just use `from(qi.query(text, params))` directly, and it will work the same.
+Note that above we created a helper for [RxJs], because a query stream can be interrupted with any row-limiting operator, like `take`, etc. otherwise, you could just use `from(q.query(text, params))` directly, and it will work the same.
 
 [RxJs]:https://github.com/ReactiveX/rxjs
 
