@@ -23,7 +23,7 @@ try {
         console.log(row);
     }
 } catch(err) {
-     // all connection+query errors arrive here;
+     // all connection + query errors arrive here;
      console.error(err);
      q.release(); // release connection of an interrupted stream
 }
