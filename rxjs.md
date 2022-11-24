@@ -38,16 +38,14 @@ type User = { id: number, name: string };
 
 const pool = new Pool({/* connection details */});
 
-(async function () {
-    const client = await pool.connect();
-    const q = new QueryIterableClient<User>(client); // strongly-typed client container
+const client = await pool.connect();
+const q = new QueryIterableClient<User>(client); // strongly-typed client container
 
-    const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
+const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
 
-    from(s).subscribe(row => {
-        console.log(row);
-    });
-})();
+from(s).subscribe(row => {
+    console.log(row);
+});
 ```
 
 When using it with [Client], you should have `{allowExitOnIdle: true}` in your connection parameters.
