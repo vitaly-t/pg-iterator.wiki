@@ -12,16 +12,13 @@ function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Obser
     return from(qi.query(text, params)).pipe(finalize(() => qi.release()));
 }
 
-interface IUser {
-    id: number;
-    name: string;
-}
+type User = { id: number, name: string };
 
-const q = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
+const q = new QueryIterablePool<User>(pool); // strongly-typed pool container
 
 fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
-        // "row" is strongly-typed here, as IUser
+        // "row" is strongly-typed here
         // "q.fields" contains all fields details from the query
         // "q.stream" is the current stream (you can PAUSE/RESUME it)
         console.log(row);
@@ -37,16 +34,13 @@ import {Pool} from 'pg'; // or from 'pg-pool'
 import {QueryIterableClient} from 'pg-iterator';
 import {from} from 'rxjs';
 
-interface IUser {
-    id: number;
-    name: string;
-}
+type User = { id: number, name: string };
 
 const pool = new Pool({/* connection details */});
 
 (async function () {
     const client = await pool.connect();
-    const q = new QueryIterableClient<IUser>(client); // strongly-typed client container
+    const q = new QueryIterableClient<User>(client); // strongly-typed client container
 
     const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
 
@@ -60,4 +54,3 @@ When using it with [Client], you should have `{allowExitOnIdle: true}` in your c
 
 [RxJs]:https://github.com/ReactiveX/rxjs
 [Client]:https://node-postgres.com/apis/client
-
