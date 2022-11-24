@@ -1,7 +1,7 @@
 Complete example of asynchronous data reading from Postgres, using [RxJs]:
 
 ```ts
-import {Pool} from 'pg';
+import {Pool} from 'pg'; // or from "pg-pool"
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 import {from, finalize, Observable} from 'rxjs';
 
