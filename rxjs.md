@@ -37,18 +37,12 @@ import {Pool} from 'pg'; // or from 'pg-pool'
 import {QueryIterableClient} from 'pg-iterator';
 import {from} from 'rxjs';
 
-const cn = {
-    database: 'pg-promise-demo',
-    user: 'postgres',
-    allowExitOnIdle: true
-};
-
 interface IUser {
     id: number;
     name: string;
 }
 
-const pool = new Pool(cn);
+const pool = new Pool({/* connection details */});
 
 (async function () {
     const client = await pool.connect();
