@@ -1,3 +1,5 @@
+Complete example of asynchronous data reading from Postgres, using [RxJs]:
+
 ```ts
 import {Pool} from 'pg';
 import {QueryIterable, QueryIterablePool} from 'pg-iterator';
@@ -27,3 +29,8 @@ fromQuery(qi, 'SELECT * FROM users WHERE id < $1', [100])
         console.log(row);
     });
 ```
+
+Note that above we created a helper for [RxJs], because a query stream can be interrupted with any limiting operator, like `take`, etc.
+
+[RxJs]:https://github.com/ReactiveX/rxjs
+
