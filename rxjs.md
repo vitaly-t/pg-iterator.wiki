@@ -35,23 +35,31 @@ It gets even simpler when using a [Client] object:
 ```ts
 import {Pool} from 'pg'; // or from 'pg-pool'
 import {QueryIterableClient} from 'pg-iterator';
-import {from, finalize, Observable} from 'rxjs';
+import {from} from 'rxjs';
 
-const pool = new Pool({/* connection details */});
-const client = await pool.connect();
+const cn = {
+    database: 'pg-promise-demo',
+    user: 'postgres',
+    allowExitOnIdle: true
+};
 
 interface IUser {
     id: number;
     name: string;
 }
 
-const q = new QueryIterableClient<IUser>(client); // strongly-typed client container
+const pool = new Pool(cn);
 
-const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
+(async function () {
+    const client = await pool.connect();
+    const q = new QueryIterableClient<IUser>(client); // strongly-typed client container
 
-from(s).subscribe(row => {
-    console.log(row);
-});
+    const s = q.query('SELECT * FROM users WHERE id < $1', [100]);
+
+    from(s).subscribe(row => {
+        console.log(row);
+    });
+})();
 ```
 
 [RxJs]:https://github.com/ReactiveX/rxjs
