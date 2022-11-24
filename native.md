@@ -6,18 +6,15 @@ import {QueryIterable, QueryIterablePool} from 'pg-iterator';
 
 const pool = new Pool({/* connection details */});
 
-interface IUser {
-    id: number;
-    name: string;
-}
+type User = { id: number, name: string };
 
-const q = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
+const q = new QueryIterablePool<User>(pool); // strongly-typed pool container
 
-const i = q.query('SELECT * FROM users WHERE id < $1', [100]); //=> AsyncIterable<IUser>
+const i = q.query('SELECT * FROM users WHERE id < $1', [100]); //=> AsyncIterable<User>
 
 try {
     for await (const row of i) {
-        // "row" is strongly-typed here, as IUser
+        // "row" is strongly-typed here
         // "q.fields" contains all fields details from the query
         // "q.stream" is the current stream (you can PAUSE/RESUME it)
         console.log(row);
