@@ -24,7 +24,10 @@ try {
     }
 } catch(err) {
      // all connection + query errors arrive here;
-     console.error(err);
-     q.release(); // release an interrupted stream
+     console.error(err);     
+} finally {
+    q.release(); // release an interrupted stream
 }
 ```
+
+If your code throws an error or uses `break` from the iteration loop, it will interrupt the query stream, which then needs to be released manually, by calling `q.release()`, is why we have it there.
