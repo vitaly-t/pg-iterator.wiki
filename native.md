@@ -11,15 +11,15 @@ interface IUser {
     name: string;
 }
 
-const qi = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
+const q = new QueryIterablePool<IUser>(pool); // strongly-typed pool container
 
-const i = qi.query('SELECT * FROM users WHERE id < $1', [100]); //=> AsyncIterable<IUser>
+const i = q.query('SELECT * FROM users WHERE id < $1', [100]); //=> AsyncIterable<IUser>
 
 try {
     for await (const row of i) {
         // "row" is strongly-typed here, as IUser
-        // "qi.fields" contains all fields details from the query
-        // "qi.stream" is the current stream (you can PAUSE/RESUME it)
+        // "q.fields" contains all fields details from the query
+        // "q.stream" is the current stream (you can PAUSE/RESUME it)
         console.log(row);
     }
 } catch(err) {
