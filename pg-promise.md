@@ -19,7 +19,7 @@ function fromQuery<T>(qi: QueryIterable<T>, text: string, params?: any[]): Obser
 
 type User = { id: number, name: string };
 
-const q = new QueryIterablePool<User>(db.$pool); // strongly-typed pool container
+const q = new QueryIterablePool<User>(db.$pool); // strongly-typed Pool container
 
 fromQuery(q, 'SELECT * FROM users WHERE id < $1', [100])
     .subscribe(row => {
